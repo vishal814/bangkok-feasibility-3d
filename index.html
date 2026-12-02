@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangkok 3D Feasibility — ย.6-27 (Soi Bang Waek 54)</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="map-pane">
+        <div id="map"></div>
+        <div class="map-overlay-top">
+          <div class="pill-group">
+            <span class="badge badge-zone">Zone ย.6-27 • Soi Bang Waek 54</span>
+            <span class="badge badge-warn">Illustrative Plot Outline</span>
+            <span class="badge badge-warn" id="road-badge">Assumed Road: 6.0 m (Unverified)</span>
+          </div>
+          <div class="map-hint" id="map-hint">
+            Drag any <strong>P1–Pn</strong> vertex to reshape • Click a boundary edge to set frontage • Right-drag to orbit/pitch
+          </div>
+        </div>
+        <div class="map-legend">
+          <div class="legend-item"><span class="swatch swatch-plot"></span>Plot Boundary (<span id="legend-frontage">Frontage: P1–P2</span>)</div>
+          <div class="legend-item"><span class="swatch swatch-env"></span>Max 23 m Setback Envelope</div>
+          <div class="legend-item"><span class="swatch swatch-podium"></span>Floors 1–2 (2 m side setback)</div>
+          <div class="legend-item"><span class="swatch swatch-upper"></span>Floors 3+ (3 m side setback)</div>
+          <div class="legend-item"><span class="swatch swatch-ctx"></span>Surrounding OSM Buildings</div>
+        </div>
+      </div>
+
+      <aside id="sidebar">
+        <header class="sidebar-header">
+          <div>
+            <h1>Bangkok 3D Feasibility</h1>
+            <p class="subtitle" id="subtitle-use">Phasi Charoen / Bang Waek • Low-Rise Condo</p>
+            <p class="subtitle" id="plot-feedback" role="status"></p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-draw" class="btn-secondary" title="Draw a new plot polygon on the map">Draw Plot</button>
+            <button id="btn-reset" class="btn-secondary" title="Reset plot & road width">Reset</button>
+          </div>
+        </header>
+
+        <section class="panel-section" id="draw-controls" style="display:none;">
+          <div class="row-between">
+            <h2>Draw New Plot</h2>
+            <span class="value-chip" id="draw-count">0 vertices</span>
+          </div>
+          <p class="subtitle">Click on the map to place vertices (min 3). Click Finish when ready.</p>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-finish-draw" class="btn-primary" disabled>Finish Plot</button>
+            <button id="btn-undo-vertex" class="btn-secondary" disabled>Undo Point</button>
+            <button id="btn-cancel-draw" class="btn-secondary">Cancel</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>1. Building Type & Concept</h2>
+          <div class="type-grid" id="building-type-buttons">
+            <button class="type-pill active" data-type="condo">Low-Rise Condo</button>
+            <button class="type-pill" data-type="commercial">Commercial</button>
+            <button class="type-pill" data-type="office">Office</button>
+          </div>
+          <div class="concept-grid" id="concept-buttons"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="row-between">
+            <h2>2. Road Frontage Edge & Width</h2>
+            <span class="value-chip" id="road-width-val">6.0 m</span>
+          </div>
+          <div class="frontage-pills" id="frontage-pills"></div>
+          <input
+            type="range"
+            id="road-width-slider"
+            min="4"
+            max="32"
+            step="0.5"
+            value="6"
+          />
+          <div class="slider-labels">
+            <span>4 m (Soi)</span>
+            <span>16 m (Office/Cap)</span>
+            <span>32 m (Arterial)</span>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>3. Live Areas & Zoning Metrics</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Plot Area (from coords)</div>
+              <div class="kpi-value" id="kpi-plot-area">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Total Floor Area</div>
+              <div class="kpi-value" id="kpi-total-gfa">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">FAR (Max 4.5)</div>
+              <div class="kpi-value" id="kpi-far">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Uncovered Open Space</div>
+              <div class="kpi-value" id="kpi-open-space">—</div>
+            </div>
+          </div>
+          <div class="open-space-compare" id="open-space-compare"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>4. Modeled Rule Checks</h2>
+          <div id="checks-list" class="checks-list"></div>
+        </section>
+
+        <section class="panel-section worked-example">
+          <h2>Calculation Test: 1,000 m² Worked Example</h2>
+          <div id="worked-example-box" class="worked-box"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="./vendor/polygon-clipping.umd.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
